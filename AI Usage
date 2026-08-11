@@ -1,0 +1,65 @@
+Here is a summary of our interaction formatted for an AI usage report:
+
+## AI Assistance Session Summary
+
+**Session Overview**
+The AI provided technical support for setting up version control and designing a local-first database architecture. The session transitioned from debugging Git terminal commands to architecting a Next.js and SQLite backend integration.
+
+**Key Tasks & AI Contributions**
+
+* **Repository Initialization & Synchronization:**
+* Generated step-by-step terminal commands to connect a pre-existing local project to a separate, newly created GitHub repository.
+* Troubleshot remote synchronization errors (`failed to push some refs`) caused by divergent branches.
+* Guided the user through the `git pull --allow-unrelated-histories` workflow and provided solutions for resolving a `README.md` merge conflict to successfully push local code to the remote `main` branch.
+
+
+* **Database Environment Setup:**
+* Outlined methods for connecting to an SQLite database across multiple environments (Python, Node.js, Prisma).
+* Recommended and provided installation instructions for the `better-sqlite3` driver to be used within a Next.js and TypeScript environment, noting server-side execution requirements.
+
+
+* **Schema Design & Implementation:**
+* Analyzed product requirements for a local-first, single-user Todo application.
+* Generated a raw SQLite `CREATE TABLE` query tailored to the specific constraints of the application.
+* Utilized database-level logic to meet feature requirements, including `CHECK` constraints for fixed task statuses (Todo, In-Progress, Complete), integer-based booleans for the archive-only constraint, and text-based ISO-8601 formatting for due date tracking.
+
+Here is a structured summary of our chat, formatted specifically to hit the requirements of the **COMS3011A Lab 1 AI Usage Rubric**. You can copy and paste this directly into your final `AI_Transcript.pdf` or markdown file.
+
+---
+
+# AI Usage Report:
+**AI Assistant:** Google Gemini
+
+### 1. Initial Setup & Version Control
+
+* **Action:** Queried the AI for standard Git operations, including how to clone the repository, navigate Windows terminal paths (`cd`), and correctly stage, commit, and push code.
+* **Outcome:** Successfully cloned the starter repository and established the GitHub workflow for the project.
+
+### 2. Planning & Constraint Setting
+
+* **Action:** Uploaded the `COMS3011A Lab 1` assignment brief to establish the project context.
+* **Constraint:** I explicitly directed the AI to bypass general application planning and focus exclusively on my remaining tasks: Testing and Documentation.
+* **Constraint:** I mandated the use of `vitest` for the testing framework instead of the AI's initial suggestion of Jest.
+
+### 3. Code Generation (Testing Suite)
+
+* **Action:** Collaborated with the AI to generate a testing suite (`tasks.test.ts`) that fulfilled the strict rubric requirements.
+* **Implementation:**
+* Set up a throwaway `:memory:` database using `better-sqlite3`.
+* Wrote three tests asserting real behavior, explicitly covering the archiving logic (ensuring the `isArchived` flag is updated without deleting the row) and the read-time overdue derivation logic.
+
+
+* **Clarification:** Queried the AI on Next.js file-system conventions, specifically why test directories should be prefixed with double underscores (`__tests__`) to prevent file-based routing conflicts in the Next.js `app` router.
+
+### 4. Debugging & Correcting Outputs (Crucial for Rubric)
+
+* **Action:** During the implementation of the test suite, I encountered multiple strict-mode TypeScript errors. I provided the AI with screenshots and error descriptions to iteratively debug the code.
+* **Fix 1 (`db` type error):** The AI's initial code lacked explicit typing for the database instance. Guided the AI to provide the `Database.Database` type and install `@types/better-sqlite3`.
+* **Fix 2 (`.get()` type errors):** TypeScript flagged `task.title` and other properties because `better-sqlite3` returns an `unknown` type. I uploaded screenshots of the errors (`image_8215b6.png`, `image_8211db.png`). The AI corrected its earlier code by defining a `Task` interface and applying type casting (`as Task`) to the database fetch statements.
+* **Fix 3 (Missing Module):** Uploaded a screenshot of a missing `vitest` module error (`image_820e52.png`), resolving it by installing the development dependency.
+* **Code Review:** I provided my final integrated test code. The AI reviewed it and caught a minor syntax typo (a double semicolon `;;`). The tests subsequently passed locally in 321ms.
+
+### 5. Documentation Refinement
+
+* **Action:** I drafted the `README.md` and fed it to the AI for review against the assignment rubric.
+* **Refinement:** The AI identified that my initial draft was missing the required justification for the `vitest` dependency and had leftover `create-next-app` boilerplate. I iteratively updated my draft to ensure all commands (`npm install`, `npm run test`, `npm run dev`) were properly grouped under "Running It" as required by the marking criteria.
