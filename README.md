@@ -14,7 +14,7 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to use thi
 * **Design Decisions:** In accordance with the project requirements, tasks are not deleted; archiving is managed via the `isArchived` flag. Additionally, "overdue" is not stored as a status or column in the database; it is derived dynamically at read time by comparing the `dueDate` against the current system date.
 
 ## Running it
-**Node version:** v20.0.0 onwards
+**Node version:** v20.20.2 
 
 To install all required dependencies :
 
