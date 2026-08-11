@@ -48,7 +48,7 @@ describe('Todo Application Database Logic', () => {
       'In-Progress'
     );
 
-    const task = db.prepare('SELECT * FROM tasks WHERE id = ?').get(info.lastInsertRowid) as Task;;
+    const task = db.prepare('SELECT * FROM tasks WHERE id = ?').get(info.lastInsertRowid) as Task;
     
     expect(task).toBeDefined();
     expect(task.title).toBe('Finish Lab');
