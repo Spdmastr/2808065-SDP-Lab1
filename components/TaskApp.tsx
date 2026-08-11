@@ -225,7 +225,7 @@ export default function TaskApp({ initialTasks }: { initialTasks: Task[] }) {
             formData.append('description', form.description);
             formData.append('due_date', form.due_date);
             formData.append('topic', form.topic);
-            
+            formData.append('status', form.status);
             if (modal.mode === 'create') {
               await createTask(formData);
             } else {
